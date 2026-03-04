@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da'wah Hadith Trust – Working for World Peace</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --green: #1a6b3c;
+    --green-dark: #0d3d22;
+    --green-light: #2d9b5c;
+    --cream: #fdf8ef;
+    --dark: #0a1a0f;
+    --text: #2c2c2c;
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(10,26,15,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .nav-logo-text { color: var(--gold); font-family: 'Cinzel Decorative', serif; font-size: 0.85rem; line-height: 1.2; }
+  .nav-logo-sub { color: rgba(255,255,255,0.6); font-size: 0.65rem; font-weight: 300; letter-spacing: 2px; }
+  .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.5px; font-weight: 400; transition: color 0.3s; padding: 4px 0; border-bottom: 2px solid transparent; }
+  .nav-links a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  .nav-cta { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--dark) !important; padding: 8px 20px !important; border-radius: 25px !important; font-weight: 700 !important; border-bottom: none !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--gold); transition: all 0.3s; border-radius: 2px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(26,107,60,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.15) 0%, transparent 50%),
+      linear-gradient(160deg, var(--dark) 0%, #0d2b18 60%, #0a1a0f 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; text-align: center;
+    padding: 100px 5% 60px;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(-45deg, rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 1px, transparent 1px, transparent 40px);
+    pointer-events: none;
+  }
+  .hero-ornament {
+    position: absolute;
+    width: 600px; height: 600px;
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 50%;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .hero-ornament:nth-child(2) { width: 800px; height: 800px; animation-delay: 1s; }
+  .hero-ornament:nth-child(3) { width: 1000px; height: 1000px; animation-delay: 2s; }
+  @keyframes pulse-ring { 0%,100% { opacity: 0.3; } 50% { opacity: 0.08; } }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-bismillah { font-family: 'Amiri', serif; font-size: clamp(2rem, 5vw, 3.5rem); color: var(--gold); margin-bottom: 10px; opacity: 0; animation: fadeDown 0.8s 0.2s forwards; }
+  .hero-badge {
+    display: inline-block; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4); color: var(--gold);
+    padding: 6px 18px; border-radius: 20px; font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px;
+    opacity: 0; animation: fadeDown 0.8s 0.4s forwards;
+  }
+  .hero h1 {
+    font-family: 'Cinzel Decorative', serif; color: var(--white);
+    font-size: clamp(1.8rem, 5vw, 3.5rem); line-height: 1.2; margin-bottom: 16px;
+    opacity: 0; animation: fadeDown 0.8s 0.6s forwards;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub { color: rgba(255,255,255,0.7); font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 300; line-height: 1.7; margin-bottom: 35px; opacity: 0; animation: fadeDown 0.8s 0.8s forwards; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeDown 0.8s 1s forwards; }
+  .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--dark); padding: 14px 34px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: all 0.3s; box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,168,76,0.5); }
+  .btn-outline { border: 2px solid rgba(201,168,76,0.5); color: var(--gold); padding: 14px 34px; border-radius: 30px; text-decoration: none; font-weight: 400; font-size: 0.95rem; transition: all 0.3s; }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateY(-3px); }
+  .hero-scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.4); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .scroll-arrow { width: 20px; height: 20px; border-right: 2px solid rgba(201,168,76,0.5); border-bottom: 2px solid rgba(201,168,76,0.5); transform: rotate(45deg); animation: bounce 1.5s infinite; }
+  @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(5px)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* STATS */
+  .stats { background: var(--green-dark); padding: 50px 5%; }
+  .stats-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 30px; text-align: center; }
+  .stat-item { padding: 20px; }
+  .stat-number { font-family: 'Cinzel Decorative', serif; font-size: 2.5rem; color: var(--gold); line-height: 1; }
+  .stat-label { color: rgba(255,255,255,0.65); font-size: 0.85rem; letter-spacing: 1px; margin-top: 6px; }
+  .stat-divider { width: 40px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 10px auto 0; }
+
+  /* SECTION COMMON */
+  section { padding: 80px 5%; }
+  .section-header { text-align: center; margin-bottom: 55px; }
+  .section-tag { display: inline-block; color: var(--green); font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+  .section-title { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--dark); line-height: 1.3; }
+  .section-title span { color: var(--green); }
+  .section-line { width: 60px; height: 3px; background: linear-gradient(90deg, var(--green), var(--gold)); margin: 16px auto 0; border-radius: 2px; }
+  .section-sub { max-width: 600px; margin: 16px auto 0; color: #555; line-height: 1.7; font-size: 0.95rem; }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+  .about-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-image-wrap { position: relative; }
+  .about-image-box {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    border-radius: 16px; padding: 50px 40px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .about-image-box::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 20px);
+  }
+  .about-arabic { font-family: 'Amiri', serif; font-size: 3.5rem; color: var(--gold); line-height: 1.3; position: relative; z-index: 1; }
+  .about-arabic-sub { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-top: 10px; position: relative; z-index: 1; letter-spacing: 1px; }
+  .about-badge {
+    position: absolute; bottom: -15px; right: -15px;
+    width: 90px; height: 90px; background: var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    font-family: 'Cinzel Decorative', serif; font-size: 0.6rem; color: var(--dark); text-align: center; line-height: 1.3;
+    box-shadow: 0 8px 25px rgba(201,168,76,0.4);
+  }
+  .about-content h2 { font-family: 'Cinzel Decorative', serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 18px; }
+  .about-content h2 span { color: var(--green); }
+  .about-content p { color: #555; line-height: 1.8; margin-bottom: 14px; font-size: 0.95rem; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 25px; }
+  .about-feature { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 0.88rem; font-weight: 600; }
+  .about-feature .check { width: 22px; height: 22px; background: rgba(26,107,60,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--green); flex-shrink: 0; }
+
+  /* SERVICES */
+  .services { background: var(--cream); }
+  .services-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+  .service-card {
+    background: var(--white); border-radius: 16px; padding: 35px 28px;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.35s; position: relative; overflow: hidden;
+  }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--green), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { width: 58px; height: 58px; background: linear-gradient(135deg, rgba(26,107,60,0.1), rgba(201,168,76,0.1)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 18px; }
+  .service-card h3 { font-family: 'Cinzel Decorative', serif; font-size: 1rem; color: var(--dark); margin-bottom: 12px; line-height: 1.4; }
+  .service-card p { color: #666; font-size: 0.88rem; line-height: 1.7; }
+
+  /* HADITH SPOTLIGHT */
+  .hadith-section { background: linear-gradient(135deg, var(--green-dark), #0d2b18); padding: 80px 5%; }
+  .hadith-section .section-title { color: var(--white); }
+  .hadith-section .section-sub { color: rgba(255,255,255,0.65); }
+  .hadith-cards { max-width: 1000px; margin: 0 auto; display: grid; gap: 24px; }
+  .hadith-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px; padding: 35px; position: relative;
+    transition: all 0.3s;
+  }
+  .hadith-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(201,168,76,0.4); }
+  .hadith-arabic { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--gold); text-align: right; line-height: 1.8; margin-bottom: 16px; direction: rtl; }
+  .hadith-translation { color: rgba(255,255,255,0.85); font-style: italic; line-height: 1.8; margin-bottom: 12px; font-size: 0.95rem; }
+  .hadith-source { color: rgba(201,168,76,0.7); font-size: 0.8rem; letter-spacing: 1px; }
+
+  /* PROGRAMS */
+  .programs { background: var(--white); }
+  .programs-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .program-card { border-radius: 14px; overflow: hidden; position: relative; min-height: 220px; cursor: pointer; }
+  .program-bg { width: 100%; height: 100%; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; position: relative; }
+  .program-bg::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%); }
+  .p1 { background: linear-gradient(135deg, #1a6b3c, #0d3d22); }
+  .p2 { background: linear-gradient(135deg, #c9a84c, #8a6a20); }
+  .p3 { background: linear-gradient(135deg, #2d4a8a, #162442); }
+  .p4 { background: linear-gradient(135deg, #8a2d2d, #4a1515); }
+  .program-icon { font-size: 2rem; position: relative; z-index: 1; margin-bottom: 8px; }
+  .program-card h3 { font-family: 'Cinzel Decorative', serif; font-size: 0.9rem; color: var(--white); position: relative; z-index: 1; line-height: 1.3; }
+  .program-card p { color: rgba(255,255,255,0.7); font-size: 0.78rem; position: relative; z-index: 1; margin-top: 5px; }
+
+  /* TEAM */
+  .team { background: var(--cream); }
+  .team-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+  .team-card { text-align: center; }
+  .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--green), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 14px; box-shadow: 0 8px 25px rgba(26,107,60,0.2); }
+  .team-name { font-family: 'Cinzel Decorative', serif; font-size: 0.9rem; color: var(--dark); margin-bottom: 5px; }
+  .team-role { color: var(--green); font-size: 0.8rem; letter-spacing: 1px; }
+
+  /* GALLERY STRIP */
+  .gallery-strip { background: var(--green-dark); padding: 50px 5%; overflow: hidden; }
+  .gallery-title { text-align: center; color: var(--white); font-family: 'Cinzel Decorative', serif; font-size: 1rem; letter-spacing: 3px; margin-bottom: 30px; opacity: 0.7; }
+  .strip-track { display: flex; gap: 20px; }
+  .strip-item { flex-shrink: 0; width: 180px; height: 110px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+  .strip-item:nth-child(odd) { background: rgba(255,255,255,0.05); }
+  .strip-item:nth-child(even) { background: rgba(201,168,76,0.1); }
+
+  /* DONATE */
+  .donate { background: var(--cream); }
+  .donate-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .donate-card {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    border-radius: 20px; padding: 50px 40px;
+    position: relative; overflow: hidden;
+  }
+  .donate-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 25px);
+  }
+  .donate-card h2 { font-family: 'Cinzel Decorative', serif; color: var(--white); font-size: 1.6rem; margin-bottom: 14px; position: relative; }
+  .donate-card p { color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 30px; font-size: 0.95rem; position: relative; }
+  .donate-amounts { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; position: relative; }
+  .donate-amount { padding: 10px 22px; border: 2px solid rgba(201,168,76,0.4); border-radius: 25px; color: var(--gold); font-weight: 700; cursor: pointer; transition: all 0.3s; background: transparent; font-size: 0.9rem; }
+  .donate-amount.active, .donate-amount:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+  .donate-btn { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--dark); padding: 15px 45px; border-radius: 30px; font-weight: 700; font-size: 1rem; border: none; cursor: pointer; transition: all 0.3s; position: relative; box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+  .donate-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(201,168,76,0.5); }
+
+  /* NEWS */
+  .news { background: var(--white); }
+  .news-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+  .news-card { border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,0.07); transition: all 0.3s; }
+  .news-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+  .news-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .news-img-1 { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+  .news-img-2 { background: linear-gradient(135deg, #fff8e1, #ffecb3); }
+  .news-img-3 { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+  .news-body { padding: 22px; }
+  .news-tag { display: inline-block; background: rgba(26,107,60,0.1); color: var(--green); padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+  .news-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.4; }
+  .news-card p { font-size: 0.82rem; color: #666; line-height: 1.6; }
+  .news-date { font-size: 0.75rem; color: #999; margin-top: 12px; }
+
+  /* CONTACT */
+  .contact { background: var(--cream); }
+  .contact-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+  .contact-info h2 { font-family: 'Cinzel Decorative', serif; font-size: 1.5rem; color: var(--dark); margin-bottom: 18px; }
+  .contact-info p { color: #555; line-height: 1.7; margin-bottom: 28px; }
+  .contact-items { display: flex; flex-direction: column; gap: 18px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 14px; }
+  .contact-icon { width: 46px; height: 46px; background: linear-gradient(135deg, var(--green-dark), var(--green)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .contact-label { font-size: 0.75rem; color: var(--green); letter-spacing: 1px; text-transform: uppercase; font-weight: 700; margin-bottom: 3px; }
+  .contact-val { font-size: 0.9rem; color: var(--dark); font-weight: 600; }
+  .contact-val a { color: inherit; text-decoration: none; }
+  .contact-form { background: var(--white); border-radius: 16px; padding: 35px; box-shadow: 0 10px 40px rgba(0,0,0,0.06); }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--dark); margin-bottom: 7px; letter-spacing: 0.5px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px 16px; border: 1.5px solid #e0e0e0; border-radius: 10px;
+    font-family: 'Lato', sans-serif; font-size: 0.9rem; color: var(--dark);
+    background: var(--cream); transition: border-color 0.3s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--green); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit { width: 100%; background: linear-gradient(135deg, var(--green), var(--green-light)); color: var(--white); padding: 14px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer; transition: all 0.3s; letter-spacing: 1px; }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,107,60,0.3); }
+  .success-msg { display: none; background: rgba(26,107,60,0.1); border: 1px solid rgba(26,107,60,0.3); color: var(--green); padding: 12px 16px; border-radius: 10px; font-size: 0.88rem; margin-top: 12px; text-align: center; }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 60px 5% 30px; }
+  .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand h3 { font-family: 'Cinzel Decorative', serif; color: var(--gold); font-size: 1.1rem; margin-bottom: 14px; }
+  .footer-brand p { color: rgba(255,255,255,0.5); font-size: 0.85rem; line-height: 1.7; margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.3s; cursor: pointer; text-decoration: none; }
+  .social-btn:hover { background: rgba(201,168,76,0.2); border-color: rgba(201,168,76,0.4); }
+  .footer-col h4 { color: var(--white); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.5); font-size: 0.85rem; text-decoration: none; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom { max-width: 1100px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+  .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 0.78rem; }
+  .footer-bottom span { color: var(--gold); }
+  .peace-badge { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.35); font-size: 0.78rem; }
+  .peace-badge .dot { width: 6px; height: 6px; background: var(--green-light); border-radius: 50%; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* WHATSAPP FLOAT */
+  .whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; }
+  .whatsapp-float a { display: flex; align-items: center; gap: 10px; background: #25d366; color: white; padding: 12px 20px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 0.88rem; box-shadow: 0 8px 25px rgba(37,211,102,0.4); transition: all 0.3s; }
+  .whatsapp-float a:hover { transform: translateY(-3px); box-shadow: 0 14px 35px rgba(37,211,102,0.5); }
+
+  /* MOBILE NAV */
+  .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; background: var(--dark); flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: rgba(255,255,255,0.85); font-size: 1.3rem; text-decoration: none; font-family: 'Cinzel Decorative', serif; transition: color 0.3s; }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close { position: absolute; top: 25px; right: 25px; background: none; border: none; color: var(--gold); font-size: 1.8rem; cursor: pointer; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .about-image-wrap { order: -1; }
+  }
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    section { padding: 60px 5%; }
+    .donate-card { padding: 35px 22px; }
+    .contact-form { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">☪</div>
+    <div>
+      <div class="nav-logo-text">Da'wah Hadith Trust</div>
+      <div class="nav-logo-sub">Bangladesh • World Peace</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#hadith">Hadith</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#donate" class="nav-cta">Donate</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#hadith" onclick="toggleMenu()">Hadith</a>
+  <a href="#programs" onclick="toggleMenu()">Programs</a>
+  <a href="#news" onclick="toggleMenu()">News</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#donate" onclick="toggleMenu()">Donate</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <div class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="hero-badge">🕌 Bangladesh • Est. 2020</div>
+    <h1>Da'wah <span>Hadith</span> Trust</h1>
+    <p class="hero-sub">Spreading the light of authentic Islamic knowledge, promoting peace, unity, and understanding for the betterment of humanity worldwide.</p>
+    <div class="hero-buttons">
+      <a href="#services" class="btn-primary">Explore Our Work</a>
+      <a href="#contact" class="btn-outline">Get Involved</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll Down</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">5K+</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Students Educated</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">200+</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Programs Conducted</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">30+</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Districts Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50+</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Scholars Involved</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">10K+</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Lives Impacted</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap">
+      <div class="about-image-box">
+        <div class="about-arabic">وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ</div>
+        <div class="about-arabic-sub">"And We have not sent you except as a mercy to the worlds." — Qur'an 21:107</div>
+        <div class="about-badge">World Peace Mission</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <h2>About <span>Da'wah Hadith Trust</span></h2>
+      <p>Da'wah Hadith Trust is a registered non-profit Islamic educational organization based in Bangladesh, dedicated to the authentic dissemination of Hadith and Islamic knowledge across communities.</p>
+      <p>Our mission is rooted in the prophetic tradition of spreading peace, justice, and compassion. We work tirelessly to bridge communities through interfaith dialogue, education, and social welfare initiatives.</p>
+      <p>Founded with a vision for a harmonious world, we believe that authentic knowledge is the cornerstone of a peaceful society.</p>
+      <div class="about-features">
+        <div class="about-feature"><div class="check">✓</div> Hadith Education</div>
+        <div class="about-feature"><div class="check">✓</div> Community Outreach</div>
+        <div class="about-feature"><div class="check">✓</div> Peace Initiatives</div>
+        <div class="about-feature"><div class="check">✓</div> Youth Programs</div>
+        <div class="about-feature"><div class="check">✓</div> Scholars Network</div>
+        <div class="about-feature"><div class="check">✓</div> Free Resources</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Our <span>Services</span> & Activities</h2>
+    <div class="section-line"></div>
+    <p class="section-sub">Comprehensive Islamic educational services for individuals, families, and communities across Bangladesh and beyond.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📖</div>
+      <h3>Hadith Studies & Authentication</h3>
+      <p>In-depth study of authentic Hadith collections with proper chain verification and scholarly commentary for the modern Muslim.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <h3>Islamic Education Programs</h3>
+      <p>Structured courses in Qur'anic studies, Fiqh, and Islamic history for children, youth, and adults at all levels.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🕊️</div>
+      <h3>Peace & Interfaith Dialogue</h3>
+      <p>Promoting understanding and harmony between communities through open dialogue, seminars, and collaborative peace initiatives.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📚</div>
+      <h3>Publications & Research</h3>
+      <p>Publishing verified Islamic literature, research papers, and educational materials in Bengali and English for wide accessibility.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3>Digital Da'wah</h3>
+      <p>Online Islamic content, lectures, and resources to reach Muslims globally through modern digital platforms.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <h3>Community Welfare</h3>
+      <p>Social welfare programs including relief aid, healthcare support, and economic empowerment for underprivileged communities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HADITH SPOTLIGHT -->
+<section class="hadith-section" id="hadith">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--gold);">Hadith of the Week</div>
+    <h2 class="section-title">Prophetic <span style="color:var(--gold)">Wisdom</span></h2>
+    <div class="section-line"></div>
+    <p class="section-sub">Authentic Hadiths from the Prophet Muhammad ﷺ guiding us toward peace and righteousness.</p>
+  </div>
+  <div class="hadith-cards">
+    <div class="hadith-card">
+      <div class="hadith-arabic">لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ</div>
+      <div class="hadith-translation">"None of you truly believes until he loves for his brother what he loves for himself."</div>
+      <div class="hadith-source">📚 Sahih al-Bukhari 13 | Sahih Muslim 45</div>
+    </div>
+    <div class="hadith-card">
+      <div class="hadith-arabic">الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ</div>
+      <div class="hadith-translation">"The Muslim is one from whose tongue and hand the Muslims are safe."</div>
+      <div class="hadith-source">📚 Sahih al-Bukhari 10 | Sahih Muslim 41</div>
+    </div>
+    <div class="hadith-card">
+      <div class="hadith-arabic">إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ وَيُعْطِي عَلَى الرِّفْقِ مَا لَا يُعْطِي عَلَى الْعُنْفِ</div>
+      <div class="hadith-translation">"Indeed Allah is gentle and loves gentleness, and He grants for gentleness what He does not grant for harshness."</div>
+      <div class="hadith-source">📚 Sahih Muslim 2593</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="section-header">
+    <div class="section-tag">Get Involved</div>
+    <h2 class="section-title">Our <span>Programs</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-bg p1">
+        <div class="program-icon">📖</div>
+        <h3>Hadith Circle</h3>
+        <p>Weekly study groups</p>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-bg p2">
+        <div class="program-icon">🌙</div>
+        <h3>Ramadan Program</h3>
+        <p>Special Ramadan lectures & iftaar</p>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-bg p3">
+        <div class="program-bg p3" style="min-height:0;padding:0;position:static;background:none">
+          <div class="program-icon" style="position:relative;z-index:1">🧒</div>
+          <h3 style="color:white;position:relative;z-index:1;font-family:'Cinzel Decorative',serif;font-size:0.9rem;line-height:1.3">Youth Islamic Camp</h3>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.78rem;position:relative;z-index:1;margin-top:5px">Annual summer camp</p>
+        </div>
+      </div>
+    </div>
+    <div class="program-card">
+      <div class="program-bg p4">
+        <div class="program-icon">🕊️</div>
+        <h3>Peace Conference</h3>
+        <p>Annual interfaith event</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="donate" id="donate">
+  <div class="section-header">
+    <div class="section-tag">Support Us</div>
+    <h2 class="section-title">Make a <span>Difference</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="donate-inner">
+    <div class="donate-card">
+      <h2>Support World Peace Through Knowledge</h2>
+      <p>Your donation helps us spread authentic Islamic education, support underprivileged communities, and promote peace across Bangladesh and the world.</p>
+      <div class="donate-amounts">
+        <button class="donate-amount" onclick="selectAmount(this)">৳500</button>
+        <button class="donate-amount active" onclick="selectAmount(this)">৳1,000</button>
+        <button class="donate-amount" onclick="selectAmount(this)">৳5,000</button>
+        <button class="donate-amount" onclick="selectAmount(this)">৳10,000</button>
+      </div>
+      <button class="donate-btn" onclick="alert('Thank you for your generosity! Please contact us at hamzahasanadnan@gmail.com or WhatsApp: 01317770255 to complete your donation. JazakAllahu Khayran!')">💚 Donate Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news" id="news">
+  <div class="section-header">
+    <div class="section-tag">Latest Updates</div>
+    <h2 class="section-title">News & <span>Events</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-img news-img-1">🕌</div>
+      <div class="news-body">
+        <span class="news-tag">Event</span>
+        <h3>Annual Hadith Conference 2025 – Dhaka</h3>
+        <p>Join leading scholars for a two-day conference on authentic Hadith studies and their role in modern society.</p>
+        <div class="news-date">📅 March 15–16, 2025</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img news-img-2">📚</div>
+      <div class="news-body">
+        <span class="news-tag">Publication</span>
+        <h3>New Bengali Hadith Translation Series Launched</h3>
+        <p>We are proud to release the first volume of our authenticated Bengali Hadith collection, accessible to all.</p>
+        <div class="news-date">📅 February 2025</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img news-img-3">🤝</div>
+      <div class="news-body">
+        <span class="news-tag">Peace</span>
+        <h3>Interfaith Peace Dialogue – Chittagong</h3>
+        <p>Successful peace dialogue bringing together religious leaders from multiple faiths across Chittagong region.</p>
+        <div class="news-date">📅 January 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <div class="section-tag">Reach Us</div>
+    <h2 class="section-title">Contact <span>Us</span></h2>
+    <div class="section-line"></div>
+    <p class="section-sub">We'd love to hear from you. Reach out for any inquiries, collaborations, or to learn more about our work.</p>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Get In Touch</h2>
+      <p>Whether you want to volunteer, donate, learn, or partner with us — we welcome all conversations. Together, we work for a more peaceful world.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val"><a href="mailto:hamzahasanadnan@gmail.com">hamzahasanadnan@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-val"><a href="https://wa.me/8801317770255" target="_blank">+880 1317-770255</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-val">Bangladesh 🇧🇩</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌍</div>
+          <div>
+            <div class="contact-label">Mission</div>
+            <div class="contact-val">Working for World Peace</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Your Full Name</label>
+        <input type="text" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option>General Inquiry</option>
+          <option>Volunteer</option>
+          <option>Donation</option>
+          <option>Partnership</option>
+          <option>Education Program</option>
+          <option>Media/Press</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Write your message here..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Message →</button>
+      <div class="success-msg" id="successMsg">✅ JazakAllahu Khayran! Your message has been sent. We'll respond within 24 hours, In sha Allah.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>☪ Da'wah Hadith Trust</h3>
+      <p>Dedicated to spreading authentic Islamic knowledge and working for world peace through education, dialogue, and community service in Bangladesh and beyond.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="mailto:hamzahasanadnan@gmail.com" title="Email">✉️</a>
+        <a class="social-btn" href="https://wa.me/8801317770255" target="_blank" title="WhatsApp">💬</a>
+        <a class="social-btn" href="#" title="YouTube">▶️</a>
+        <a class="social-btn" href="#" title="Facebook">🔵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#hadith">Hadith Library</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Hadith Studies</a></li>
+        <li><a href="#">Islamic Education</a></li>
+        <li><a href="#">Peace Dialogue</a></li>
+        <li><a href="#">Publications</a></li>
+        <li><a href="#">Digital Da'wah</a></li>
+        <li><a href="#">Community Aid</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hamzahasanadnan@gmail.com">Email Us</a></li>
+        <li><a href="https://wa.me/8801317770255" target="_blank">WhatsApp</a></li>
+        <li><a href="#">Bangladesh 🇧🇩</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#donate">Donate</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>Da'wah Hadith Trust</span> — Bangladesh. All Rights Reserved.</p>
+    <div class="peace-badge">
+      <div class="dot"></div>
+      Working for World Peace 🌍
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="whatsapp-float">
+  <a href="https://wa.me/8801317770255" target="_blank">💬 WhatsApp Us</a>
+</div>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function selectAmount(el) {
+    document.querySelectorAll('.donate-amount').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function submitForm() {
+    document.getElementById('successMsg').style.display = 'block';
+    setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 5000);
+  }
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.height = window.scrollY > 50 ? '58px' : '70px';
+  });
+  // Intersection Observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card, .news-card, .hadith-card, .program-card').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(30px)'; el.style.transition = 'all 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
